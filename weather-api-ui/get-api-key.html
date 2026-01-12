@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get API Key - WeatherFlow</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* API Key Page Specific Styles */
+        .api-key-container {
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 40px;
+        }
+        
+        .api-key-display {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            display: none;
+            animation: slideIn 0.5s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .api-key-value {
+            font-family: 'Courier New', monospace;
+            font-size: 1.2rem;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            word-break: break-all;
+            margin: 20px 0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            padding-right: 120px;
+        }
+        
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 25px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        
+        .warning-box i {
+            color: #ffc107;
+            font-size: 1.2rem;
+            margin-top: 2px;
+        }
+        
+        .instruction-box {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 25px 0;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #2d3748;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            font-family: 'Roboto', sans-serif;
+        }
+        
+        .form-group input:focus {
+            border-color: #667eea;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            background: white;
+        }
+        
+        .copy-btn {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .copy-btn:hover {
+            background: #45a049;
+            transform: translateY(-50%) scale(1.05);
+        }
+        
+        .copy-btn.copied {
+            background: #28a745;
+        }
+        
+        .copy-btn.copied i {
+            animation: bounce 0.5s;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        
+        .usage-examples {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 30px;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .usage-examples h4 {
+            color: #2d3748;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        
+        .code-block .method {
+            color: #4CAF50;
+        }
+        
+        .code-block .url {
+            color: #64b5f6;
+        }
+        
+        .code-block .param {
+            color: #ffb74d;
+        }
+        
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+            margin-bottom: 20px;
+            padding: 10px 15px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .back-btn:hover {
+            background: #f8f9fa;
+            transform: translateX(-5px);
+        }
+        
+        .success-icon {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .success-icon i {
+            font-size: 4rem;
+            color: #4CAF50;
+            animation: successPulse 1s;
+        }
+        
+        @keyframes successPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .rate-limits {
+            background: #e3f2fd;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-size: 0.9rem;
+        }
+        
+        .rate-limits ul {
+            margin: 10px 0 10px 20px;
+        }
+        
+        .rate-limits li {
+            margin-bottom: 5px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .api-key-container {
+                padding: 20px;
+                margin: 20px auto;
+            }
+            
+            .api-key-value {
+                padding-right: 20px;
+                font-size: 1rem;
+            }
+            
+            .copy-btn {
+                position: relative;
+                right: auto;
+                top: auto;
+                transform: none;
+                margin-top: 15px;
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .usage-examples {
+                padding: 15px;
+            }
+            
+            .code-block {
+                padding: 15px;
+                font-size: 0.8rem;
+            }
+        }
+        
+        /* Loading State */
+        .loading-state {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .loading-state.active {
+            display: block;
+        }
+        
+        .loading-spinner {
+            font-size: 2rem;
+            color: #667eea;
+            animation: spin 1s linear infinite;
+            margin-bottom: 15px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Error Message */
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #dc3545;
+            display: none;
+        }
+        
+        .error-message.show {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            animation: shake 0.5s;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo-container">
+                <i class="fas fa-key logo-icon"></i>
+                <div>
+                    <h1 class="logo-title">WeatherFlow API</h1>
+                    <p class="logo-subtitle">Get Your Personal API Key</p>
+                </div>
+            </div>
+            <a href="index.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i> Back to Weather Dashboard
+            </a>
+        </header>
+
+        <main class="dashboard">
+            <section class="card api-key-container">
+                <h2><i class="fas fa-key"></i> Request Your API Key</h2>
+                <p>Fill out the form below to get your personal API key for accessing WeatherFlow weather data.</p>
+                
+                <div class="warning-box">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <div>
+                        <strong>Important Security Notice:</strong>
+                        <ul style="margin: 10px 0 0 20px;">
+                            <li>Your API key is like a password - keep it secure</li>
+                            <li>Do not share your API key publicly or commit it to version control</li>
+                            <li>This key will only be shown once - save it immediately</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <form id="apiKeyForm">
+                    <div class="form-group">
+                        <label for="name"><i class="fas fa-user"></i> Full Name</label>
+                        <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email"><i class="fas fa-envelope"></i> Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+                    </div>
+                    
+                    <div class="rate-limits">
+                        <strong><i class="fas fa-tachometer-alt"></i> Rate Limits:</strong>
+                        <ul>
+                            <li>With API key: 60 requests per minute</li>
+                            <li>Without API key: 10 requests per minute (demo mode)</li>
+                            <li>Keep your key secure to prevent abuse</li>
+                        </ul>
+                    </div>
+                    
+                    <button type="submit" class="search-btn" id="submitBtn">
+                        <i class="fas fa-key"></i> Generate API Key
+                    </button>
+                </form>
+                
+                <!-- Loading State -->
+                <div class="loading-state" id="loadingState">
+                    <div class="loading-spinner">
+                        <i class="fas fa-spinner fa-spin"></i>
+                    </div>
+                    <p>Generating your secure API key...</p>
+                </div>
+                
+                <!-- Error Message -->
+                <div class="error-message" id="errorMessage">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <div id="errorText"></div>
+                </div>
+                
+                <!-- Success Result -->
+                <div class="api-key-display" id="apiKeyResult">
+                    <div class="success-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3>Your API Key is Ready!</h3>
+                    <p>Save this key securely. You won't be able to retrieve it again.</p>
+                    
+                    <div class="api-key-value" id="apiKeyValue">
+                        <span id="keyText"></span>
+                        <button class="copy-btn" id="copyBtn">
+                            <i class="fas fa-copy"></i> Copy Key
+                        </button>
+                    </div>
+                    
+                    <div class="instruction-box">
+                        <h4><i class="fas fa-code"></i> How to Use Your API Key</h4>
+                        <p>Add your API key as a query parameter in your requests:</p>
+                        <div class="code-block">
+                            <span class="method">GET</span> <span class="url">/api/weather</span>?<span class="param">city</span>=Jakarta&<span class="param">apiKey</span>=<span id="keyExample"></span>
+                        </div>
+                        <p>Or include it in the request header:</p>
+                        <div class="code-block">
+                            X-API-Key: <span id="keyHeader"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="usage-examples">
+                        <h4><i class="fas fa-laptop-code"></i> Example Usage</h4>
+                        <p><strong>JavaScript Fetch API:</strong></p>
+                        <div class="code-block">
+                            fetch('/api/weather?city=London&apiKey=YOUR_KEY')<br>
+                            &nbsp;&nbsp;.then(response => response.json())<br>
+                            &nbsp;&nbsp;.then(data => console.log(data));
+                        </div>
+                        
+                        <p><strong>cURL Command:</strong></p>
+                        <div class="code-block">
+                            curl -X GET \<br>
+                            &nbsp;&nbsp;"http://your-domain.com/api/weather?city=Tokyo&apiKey=YOUR_KEY"
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 20px;">
+                        <a href="index.html" class="search-btn" style="display: inline-flex;">
+                            <i class="fas fa-cloud-sun-rain"></i> Try Your API Key Now
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('apiKeyForm');
+            const submitBtn = document.getElementById('submitBtn');
+            const loadingState = document.getElementById('loadingState');
+            const errorMessage = document.getElementById('errorMessage');
+            const errorText = document.getElementById('errorText');
+            const apiKeyResult = document.getElementById('apiKeyResult');
+            const keyText = document.getElementById('keyText');
+            const keyExample = document.getElementById('keyExample');
+            const keyHeader = document.getElementById('keyHeader');
+            const copyBtn = document.getElementById('copyBtn');
+            
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                const name = document.getElementById('name').value.trim();
+                const email = document.getElementById('email').value.trim();
+                
+                // Validate inputs
+                if (!name || !email) {
+                    showError('Please fill in all required fields');
+                    return;
+                }
+                
+                if (!isValidEmail(email)) {
+                    showError('Please enter a valid email address');
+                    return;
+                }
+                
+                // Show loading, hide error
+                loadingState.classList.add('active');
+                errorMessage.classList.remove('show');
+                submitBtn.disabled = true;
+                
+                try {
+                    const response = await fetch('/api/request-api-key', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ name, email })
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (data.success) {
+                        // Display API key
+                        keyText.textContent = data.apiKey;
+                        keyExample.textContent = data.apiKey;
+                        keyHeader.textContent = data.apiKey;
+                        
+                        // Save to localStorage
+                        localStorage.setItem('weatherflow_api_key', data.apiKey);
+                        localStorage.setItem('weatherflow_user_name', name);
+                        
+                        // Hide form, show result
+                        form.style.display = 'none';
+                        loadingState.classList.remove('active');
+                        apiKeyResult.style.display = 'block';
+                        
+                        // Scroll to result
+                        apiKeyResult.scrollIntoView({ behavior: 'smooth' });
+                        
+                    } else {
+                        throw new Error(data.error || 'Failed to generate API key');
+                    }
+                    
+                } catch (error) {
+                    loadingState.classList.remove('active');
+                    submitBtn.disabled = false;
+                    showError(error.message);
+                }
+            });
+            
+            copyBtn.addEventListener('click', async () => {
+                const apiKey = keyText.textContent;
+                
+                try {
+                    await navigator.clipboard.writeText(apiKey);
+                    
+                    // Visual feedback
+                    const originalText = copyBtn.innerHTML;
+                    copyBtn.classList.add('copied');
+                    copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                    
+                    setTimeout(() => {
+                        copyBtn.classList.remove('copied');
+                        copyBtn.innerHTML = originalText;
+                    }, 2000);
+                    
+                } catch (err) {
+                    // Fallback for older browsers
+                    const textArea = document.createElement('textarea');
+                    textArea.value = apiKey;
+                    document.body.appendChild(textArea);
+                    textArea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textArea);
+                    
+                    // Visual feedback
+                    alert('API key copied to clipboard!');
+                }
+            });
+            
+            function showError(message) {
+                errorText.textContent = message;
+                errorMessage.classList.add('show');
+                
+                // Auto-hide error after 5 seconds
+                setTimeout(() => {
+                    errorMessage.classList.remove('show');
+                }, 5000);
+            }
+            
+            function isValidEmail(email) {
+                const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return re.test(email);
+            }
+            
+            // Pre-fill form if user data exists
+            const savedName = localStorage.getItem('weatherflow_user_name');
+            if (savedName) {
+                document.getElementById('name').value = savedName;
+            }
+        });
+    </script>
+</body>
+</html>

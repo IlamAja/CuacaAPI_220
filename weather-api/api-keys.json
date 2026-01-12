@@ -1,0 +1,79 @@
+{
+  "users": [
+    {
+      "id": "user_001",
+      "name": "John Doe",
+      "email": "john@example.com",
+      "apiKey": "weather_1234567890abcdef",
+      "createdAt": "2024-01-15T10:30:00Z",
+      "lastAccess": "2024-01-15T14:20:00Z",
+      "accessCount": 5,
+      "status": "active"
+    },
+    {
+      "id": "user_002",
+      "name": "Jane Smith",
+      "email": "jane@example.com",
+      "apiKey": "weather_abcdef1234567890",
+      "createdAt": "2024-01-14T09:15:00Z",
+      "lastAccess": "2024-01-15T11:45:00Z",
+      "accessCount": 12,
+      "status": "active"
+    },
+    {
+      "id": "user_1768229551879_ukcg2bj5o",
+      "name": "ilam",
+      "email": "ilamhans@gmail.com",
+      "apiKey": "weather_1kjo6wa2eo0wx9ps",
+      "createdAt": "2026-01-12T14:52:31.879Z",
+      "lastAccess": null,
+      "accessCount": 0,
+      "status": "active"
+    },
+    {
+      "id": "user_1768229808784_3sih4nzvw",
+      "name": "ilam",
+      "email": "ilamhans@gmail.com",
+      "apiKey": "weather_qerjy1l48eqnhq48",
+      "createdAt": "2026-01-12T14:56:48.784Z",
+      "lastAccess": "2026-01-12T15:02:41.048Z",
+      "accessCount": 2,
+      "status": "active"
+    },
+    {
+      "id": "user_1768230220927_ylc3wocbp",
+      "name": "ilam",
+      "email": "ilamhans1@gmail.com",
+      "apiKey": "weather_q1hFi3s8kAJ8Mey7",
+      "createdAt": "2026-01-12T15:03:40.927Z",
+      "lastAccess": "2026-01-12T15:14:28.615Z",
+      "accessCount": 4,
+      "status": "active"
+    },
+    {
+      "id": "user_1768230892646_cqlrbvj1b",
+      "name": "ilam",
+      "email": "forlay@gmail.com",
+      "apiKey": "weather_ezMxsnDyA88h9oiq",
+      "createdAt": "2026-01-12T15:14:52.646Z",
+      "lastAccess": "2026-01-12T15:28:40.818Z",
+      "accessCount": 7,
+      "status": "active"
+    },
+    {
+      "id": "user_1768231731947_e4m7loieg",
+      "name": "ilam",
+      "email": "Hans@gmail.com",
+      "apiKey": "weather_q9ml2mqsdYg6wdyU",
+      "createdAt": "2026-01-12T15:28:51.947Z",
+      "lastAccess": "2026-01-12T15:29:56.885Z",
+      "accessCount": 4,
+      "status": "active"
+    }
+  ],
+  "settings": {
+    "keyPrefix": "weather_",
+    "keyLength": 20,
+    "totalUsers": 7
+  }
+}

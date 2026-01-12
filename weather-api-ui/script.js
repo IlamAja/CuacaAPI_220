@@ -125,32 +125,58 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     
     // Get weather data
-    async function getWeatherData(city) {
-        if (!city) {
-            showError('Please enter a city name');
-            return;
-        }
-        
-        showLoading();
-        
-        try {
-            const response = await fetch(`${baseUrl}/api/weather?city=${encodeURIComponent(city)}`);
-            
-            if (!response.ok) {
-                const errorText = await response.text();
-                throw new Error(`HTTP ${response.status}: ${errorText}`);
-            }
-            
-            const data = await response.json();
-            updateWeatherDisplay(data, city);
-            hideLoading();
-            
-        } catch (error) {
-            hideLoading();
-            showError(error.message);
-            console.error('Weather Fetch Error:', error);
-        }
+
+async function getWeatherData(city) {
+    const apiKey = apiKeyInput.value.trim();
+    
+    if (!city) {
+        showError('Please enter a city name');
+        return;
     }
+    
+    showLoading();
+    
+    try {
+        let url = `/api/weather?city=${encodeURIComponent(city)}`;
+        
+        // Only add API key if user has one
+        if (apiKey && apiKey !== 'demo_key') {
+            url += `&apiKey=${encodeURIComponent(apiKey)}`;
+        }
+        
+        console.log('Fetching from:', url); // Debug
+        
+        const response = await fetch(url);
+        
+        if (!response.ok) {
+            const errorData = await response.json();
+            throw new Error(errorData.message || `HTTP ${response.status}`);
+        }
+        
+        const data = await response.json();
+        updateWeatherDisplay(data, city);
+        hideLoading();
+        
+    } catch (error) {
+        hideLoading();
+        
+        // User-friendly error messages
+        let errorMessage = error.message;
+        
+        if (error.message.includes('401')) {
+            errorMessage = 'API key required. Please get an API key or use demo mode.';
+        } else if (error.message.includes('403')) {
+            errorMessage = 'Invalid API key. Please check your key or request a new one.';
+        } else if (error.message.includes('404')) {
+            errorMessage = 'City not found. Please check the city name.';
+        } else if (error.message.includes('429')) {
+            errorMessage = 'Too many requests. Please wait a moment before trying again.';
+        }
+        
+        showError(errorMessage);
+        console.error('Weather Fetch Error:', error);
+    }
+}
     
     // Update weather display
     function updateWeatherDisplay(data, city) {

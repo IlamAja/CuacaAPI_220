@@ -20,8 +20,18 @@
                     <p class="logo-subtitle">Real-time Weather Dashboard</p>
                 </div>
             </div>
-            <div class="time-display" id="currentTime">
-                Loading time...
+            <div class="header-controls">
+                <div class="time-display" id="currentTime">
+                    Loading time...
+                </div>
+                <div class="header-links">
+                    <a href="get-api-key.html" class="header-link" title="Get API Key">
+                        <i class="fas fa-key"></i>
+                    </a>
+                    <a href="admin.html" class="header-link" title="Admin Dashboard">
+                        <i class="fas fa-shield-alt"></i>
+                    </a>
+                </div>
             </div>
         </header>
 
@@ -52,6 +62,16 @@
                             <i class="fas fa-location-crosshairs"></i>
                         </button>
                     </div>
+                    <div class="api-key-input">
+                        <i class="fas fa-key key-icon"></i>
+                        <input type="text" 
+                               id="apiKeyInput" 
+                               placeholder="Enter your API key (optional for demo)"
+                               class="key-input">
+                        <a href="get-api-key.html" class="get-key-link">
+                            <i class="fas fa-plus-circle"></i> Get API Key
+                        </a>
+                    </div>
                     <div class="popular-cities">
                         <span class="popular-label">Quick select:</span>
                         <button class="city-chip" data-city="Jakarta">Jakarta</button>
@@ -77,6 +97,10 @@
                         <i class="fas fa-cloud-sun placeholder-icon"></i>
                         <h3>Search for a City</h3>
                         <p>Enter a city name above to view current weather conditions</p>
+                        <p class="demo-note">
+                            <i class="fas fa-info-circle"></i> 
+                            Demo mode: API key not required for basic access
+                        </p>
                     </div>
                 </div>
             </section>
@@ -124,16 +148,41 @@
                 </div>
             </section>
 
-            <!-- API Info Section -->
+            <!-- API Info & Links Section -->
             <section class="api-info card">
                 <div class="api-header">
-                    <h2><i class="fas fa-code"></i> API Documentation</h2>
+                    <h2><i class="fas fa-code"></i> API Access & Links</h2>
                 </div>
+                
+                <div class="quick-links">
+                    <a href="get-api-key.html" class="quick-link-card">
+                        <div class="quick-link-icon">
+                            <i class="fas fa-key"></i>
+                        </div>
+                        <div class="quick-link-content">
+                            <h4>Get API Key</h4>
+                            <p>Request your personal API key to access weather data</p>
+                        </div>
+                        <i class="fas fa-chevron-right arrow"></i>
+                    </a>
+                    
+                    <a href="admin.html" class="quick-link-card">
+                        <div class="quick-link-icon admin">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="quick-link-content">
+                            <h4>Admin Dashboard</h4>
+                            <p>Manage API users and view access logs</p>
+                        </div>
+                        <i class="fas fa-chevron-right arrow"></i>
+                    </a>
+                </div>
+                
                 <div class="endpoints-grid">
                     <div class="endpoint-card">
                         <div class="endpoint-method get">GET</div>
-                        <code>/api/weather?city={city}</code>
-                        <p>Get current weather data for any city</p>
+                        <code>/api/weather?city={city}&apiKey={key}</code>
+                        <p>Get current weather data (API key required for full access)</p>
                         <div class="endpoint-example">
                             <small>Example: <span class="example-url">/api/weather?city=Jakarta</span></small>
                         </div>
@@ -142,16 +191,19 @@
                     <div class="endpoint-card">
                         <div class="endpoint-method get">GET</div>
                         <code>/api/api-key-status</code>
-                        <p>Check if API key is configured</p>
-                        <div class="endpoint-example">
-                            <small>Returns: {"hasApiKey": true/false}</small>
-                        </div>
+                        <p>Check if OpenWeatherMap API key is configured</p>
+                    </div>
+                    
+                    <div class="endpoint-card">
+                        <div class="endpoint-method post">POST</div>
+                        <code>/api/request-api-key</code>
+                        <p>Request a new API key for personal use</p>
                     </div>
                 </div>
                 
                 <div class="api-note">
                     <i class="fas fa-info-circle"></i>
-                    <p>Don't forget to add your OpenWeatherMap API key in the <code>.env</code> file</p>
+                    <p><strong>Note:</strong> Add your API key in requests for full access. Without API key, rate limits apply.</p>
                 </div>
             </section>
         </main>
@@ -161,19 +213,28 @@
             <div class="footer-content">
                 <div class="footer-logo">
                     <i class="fas fa-cloud-sun"></i>
-                    <span>WeatherFlow</span>
+                    <span>WeatherFlow API</span>
                 </div>
                 <div class="footer-links">
-                    <a href="https://openweathermap.org/api" target="_blank" class="footer-link">
-                        <i class="fas fa-external-link-alt"></i> OpenWeatherMap API
+                    <a href="index.html" class="footer-link">
+                        <i class="fas fa-home"></i> Home
                     </a>
                     <span class="footer-separator">•</span>
-                    <button class="footer-link" id="refreshData">
-                        <i class="fas fa-sync-alt"></i> Refresh Data
-                    </button>
+                    <a href="get-api-key.html" class="footer-link">
+                        <i class="fas fa-key"></i> Get API Key
+                    </a>
+                    <span class="footer-separator">•</span>
+                    <a href="admin.html" class="footer-link">
+                        <i class="fas fa-shield-alt"></i> Admin
+                    </a>
+                    <span class="footer-separator">•</span>
+                    <a href="https://openweathermap.org/api" target="_blank" class="footer-link">
+                        <i class="fas fa-external-link-alt"></i> OpenWeatherMap
+                    </a>
                 </div>
                 <div class="footer-copyright">
-                    <p>Made by Mohammed Islam</p>
+                    <p>Made with <i class="fas fa-heart" style="color: #ff4757;"></i> • WeatherFlow v1.0 • 
+                       <span id="userCount">Loading users...</span> API users</p>
                 </div>
             </div>
         </footer>
@@ -192,5 +253,316 @@
     </div>
 
     <script src="script.js"></script>
+    <script>
+        // Additional functionality for index.html
+        document.addEventListener('DOMContentLoaded', function() {
+            // API Key input functionality
+            const apiKeyInput = document.getElementById('apiKeyInput');
+            const getKeyLink = document.querySelector('.get-key-link');
+            
+            // Load saved API key from localStorage
+            const savedApiKey = localStorage.getItem('weatherflow_api_key');
+            if (savedApiKey) {
+                apiKeyInput.value = savedApiKey;
+            }
+            
+            // Save API key when changed
+            apiKeyInput.addEventListener('change', function() {
+                if (this.value.trim()) {
+                    localStorage.setItem('weatherflow_api_key', this.value.trim());
+                } else {
+                    localStorage.removeItem('weatherflow_api_key');
+                }
+            });
+            
+            // Get Key link click
+            getKeyLink.addEventListener('click', function(e) {
+                if (!apiKeyInput.value.trim()) {
+                    e.preventDefault();
+                    alert('Please enter your name and email to get an API key');
+                }
+            });
+            
+            // Update main script to use API key
+            const originalGetWeatherData = window.getWeatherData;
+            window.getWeatherData = async function(city) {
+                const apiKey = apiKeyInput.value.trim();
+                
+                if (!city) {
+                    showError('Please enter a city name');
+                    return;
+                }
+                
+                showLoading();
+                
+                try {
+                    let url = `/api/weather?city=${encodeURIComponent(city)}`;
+                    if (apiKey) {
+                        url += `&apiKey=${encodeURIComponent(apiKey)}`;
+                    }
+                    
+                    const response = await fetch(url);
+                    
+                    if (!response.ok) {
+                        const errorText = await response.text();
+                        throw new Error(`HTTP ${response.status}: ${errorText}`);
+                    }
+                    
+                    const data = await response.json();
+                    updateWeatherDisplay(data, city);
+                    hideLoading();
+                    
+                } catch (error) {
+                    hideLoading();
+                    showError(error.message);
+                    console.error('Weather Fetch Error:', error);
+                }
+            };
+            
+            // Update user count in footer
+            async function updateUserCount() {
+                try {
+                    const response = await fetch('/api/admin/users');
+                    const data = await response.json();
+                    const userCount = data.count || 0;
+                    document.getElementById('userCount').textContent = userCount;
+                } catch (error) {
+                    console.error('Failed to load user count:', error);
+                    document.getElementById('userCount').textContent = '--';
+                }
+            }
+            
+            // Update user count every 30 seconds
+            updateUserCount();
+            setInterval(updateUserCount, 30000);
+            
+            // Demo mode indicator
+            const demoNote = document.querySelector('.demo-note');
+            if (apiKeyInput.value.trim()) {
+                demoNote.style.display = 'none';
+            } else {
+                apiKeyInput.addEventListener('input', function() {
+                    if (this.value.trim()) {
+                        demoNote.style.display = 'none';
+                    } else {
+                        demoNote.style.display = 'block';
+                    }
+                });
+            }
+            
+            // Override city chip clicks to include API key
+            document.querySelectorAll('.city-chip').forEach(chip => {
+                const originalClick = chip.onclick;
+                chip.onclick = function() {
+                    const city = this.getAttribute('data-city');
+                    cityInput.value = city;
+                    window.getWeatherData(city);
+                };
+            });
+        });
+        
+        // Add to existing style.css
+        const additionalStyles = `
+            /* Header Controls */
+            .header-controls {
+                display: flex;
+                align-items: center;
+                gap: 20px;
+            }
+            
+            .header-links {
+                display: flex;
+                gap: 10px;
+            }
+            
+            .header-link {
+                background: rgba(255, 255, 255, 0.2);
+                width: 45px;
+                height: 45px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                text-decoration: none;
+                transition: all 0.3s;
+                border: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            
+            .header-link:hover {
+                background: rgba(255, 255, 255, 0.3);
+                transform: translateY(-2px);
+            }
+            
+            /* API Key Input */
+            .api-key-input {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                margin-bottom: 20px;
+                background: #f8fafc;
+                padding: 12px 15px;
+                border-radius: 10px;
+                border: 1px solid #e2e8f0;
+            }
+            
+            .key-icon {
+                color: #667eea;
+                font-size: 1.2rem;
+            }
+            
+            .key-input {
+                flex: 1;
+                border: none;
+                background: transparent;
+                padding: 5px;
+                font-size: 0.9rem;
+                font-family: 'Roboto', monospace;
+            }
+            
+            .key-input:focus {
+                outline: none;
+            }
+            
+            .get-key-link {
+                background: var(--secondary-gradient);
+                color: white;
+                padding: 8px 15px;
+                border-radius: 8px;
+                text-decoration: none;
+                font-size: 0.85rem;
+                font-weight: 500;
+                display: flex;
+                align-items: center;
+                gap: 5px;
+                transition: all 0.3s;
+            }
+            
+            .get-key-link:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 5px 15px rgba(245, 87, 108, 0.3);
+            }
+            
+            /* Quick Links */
+            .quick-links {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                gap: 15px;
+                margin-bottom: 25px;
+            }
+            
+            .quick-link-card {
+                display: flex;
+                align-items: center;
+                gap: 15px;
+                padding: 20px;
+                background: #f8fafc;
+                border-radius: 12px;
+                text-decoration: none;
+                color: inherit;
+                transition: all 0.3s;
+                border: 1px solid #e2e8f0;
+            }
+            
+            .quick-link-card:hover {
+                background: white;
+                transform: translateY(-3px);
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+                border-color: #667eea;
+            }
+            
+            .quick-link-icon {
+                width: 50px;
+                height: 50px;
+                border-radius: 12px;
+                background: var(--primary-gradient);
+                color: white;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.5rem;
+            }
+            
+            .quick-link-icon.admin {
+                background: var(--secondary-gradient);
+            }
+            
+            .quick-link-content {
+                flex: 1;
+            }
+            
+            .quick-link-content h4 {
+                margin: 0 0 5px 0;
+                color: var(--text-primary);
+            }
+            
+            .quick-link-content p {
+                margin: 0;
+                color: var(--text-secondary);
+                font-size: 0.9rem;
+            }
+            
+            .arrow {
+                color: #a0aec0;
+                font-size: 0.9rem;
+            }
+            
+            /* Demo Note */
+            .demo-note {
+                background: #fff3cd;
+                color: #856404;
+                padding: 10px 15px;
+                border-radius: 8px;
+                margin-top: 15px;
+                font-size: 0.9rem;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                border-left: 4px solid #ffc107;
+            }
+            
+            /* POST method style */
+            .endpoint-method.post {
+                background: #17a2b8;
+            }
+            
+            /* Responsive adjustments */
+            @media (max-width: 768px) {
+                .header {
+                    flex-direction: column;
+                    gap: 15px;
+                    text-align: center;
+                }
+                
+                .header-controls {
+                    flex-direction: column;
+                    gap: 15px;
+                }
+                
+                .api-key-input {
+                    flex-direction: column;
+                    align-items: stretch;
+                }
+                
+                .quick-links {
+                    grid-template-columns: 1fr;
+                }
+                
+                .quick-link-card {
+                    flex-direction: column;
+                    text-align: center;
+                }
+                
+                .arrow {
+                    display: none;
+                }
+            }
+        `;
+        
+        // Add styles to document
+        const styleSheet = document.createElement('style');
+        styleSheet.textContent = additionalStyles;
+        document.head.appendChild(styleSheet);
+    </script>
 </body>
 </html>

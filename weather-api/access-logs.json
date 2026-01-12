@@ -1,0 +1,171 @@
+[
+  {
+    "timestamp": "2024-01-15T14:20:00Z",
+    "userId": "user_001",
+    "apiKey": "weather_1234567890abcdef",
+    "endpoint": "/api/weather",
+    "city": "Jakarta",
+    "ipAddress": "192.168.1.100"
+  },
+  {
+    "timestamp": "2024-01-15T11:45:00Z",
+    "userId": "user_002",
+    "apiKey": "weather_abcdef1234567890",
+    "endpoint": "/api/weather",
+    "city": "London",
+    "ipAddress": "192.168.1.101"
+  },
+  {
+    "timestamp": "2026-01-12T15:02:29.442Z",
+    "userId": "user_1768229808784_3sih4nzvw",
+    "apiKey": "weather_qerjy1l48eqnhq48",
+    "endpoint": "/api/weather",
+    "city": "Jakarta",
+    "ipAddress": "::1",
+    "userAgent": "weather-app"
+  },
+  {
+    "timestamp": "2026-01-12T15:02:41.046Z",
+    "userId": "user_1768229808784_3sih4nzvw",
+    "apiKey": "weather_qerjy1l48eqnhq48",
+    "endpoint": "/api/weather",
+    "city": "Tokyo",
+    "ipAddress": "::1",
+    "userAgent": "weather-app"
+  },
+  {
+    "timestamp": "2026-01-12T15:03:46.531Z",
+    "userId": "user_1768230220927_ylc3wocbp",
+    "apiKey": "weather_q1hFi3s8kAJ8Mey7",
+    "endpoint": "/api/weather",
+    "city": "Jakarta",
+    "ipAddress": "::1",
+    "userAgent": "weather-app"
+  },
+  {
+    "timestamp": "2026-01-12T15:03:52.762Z",
+    "userId": "user_1768230220927_ylc3wocbp",
+    "apiKey": "weather_q1hFi3s8kAJ8Mey7",
+    "endpoint": "/api/weather",
+    "city": "New York",
+    "ipAddress": "::1",
+    "userAgent": "weather-app"
+  },
+  {
+    "timestamp": "2026-01-12T15:04:01.169Z",
+    "userId": "user_1768230220927_ylc3wocbp",
+    "apiKey": "weather_q1hFi3s8kAJ8Mey7",
+    "endpoint": "/api/weather",
+    "city": "Bekasi",
+    "ipAddress": "::1",
+    "userAgent": "weather-app"
+  },
+  {
+    "timestamp": "2026-01-12T15:14:28.614Z",
+    "userId": "user_1768230220927_ylc3wocbp",
+    "apiKey": "weather_q1hFi3s8kAJ8Mey7",
+    "endpoint": "/api/weather",
+    "city": "Jakarta",
+    "ipAddress": "::1",
+    "userAgent": "weather-app"
+  },
+  {
+    "timestamp": "2026-01-12T15:14:57.426Z",
+    "userId": "user_1768230892646_cqlrbvj1b",
+    "apiKey": "weather_ezMxsnDyA88h9oiq",
+    "endpoint": "/api/weather",
+    "city": "Jakarta",
+    "ipAddress": "::1",
+    "userAgent": "weather-app"
+  },
+  {
+    "timestamp": "2026-01-12T15:15:04.934Z",
+    "userId": "user_1768230892646_cqlrbvj1b",
+    "apiKey": "weather_ezMxsnDyA88h9oiq",
+    "endpoint": "/api/weather",
+    "city": "Arab",
+    "ipAddress": "::1",
+    "userAgent": "weather-app"
+  },
+  {
+    "timestamp": "2026-01-12T15:15:11.474Z",
+    "userId": "user_1768230892646_cqlrbvj1b",
+    "apiKey": "weather_ezMxsnDyA88h9oiq",
+    "endpoint": "/api/weather",
+    "city": "Tokyo",
+    "ipAddress": "::1",
+    "userAgent": "weather-app"
+  },
+  {
+    "timestamp": "2026-01-12T15:15:14.357Z",
+    "userId": "user_1768230892646_cqlrbvj1b",
+    "apiKey": "weather_ezMxsnDyA88h9oiq",
+    "endpoint": "/api/weather",
+    "city": "New York",
+    "ipAddress": "::1",
+    "userAgent": "weather-app"
+  },
+  {
+    "timestamp": "2026-01-12T15:15:17.623Z",
+    "userId": "user_1768230892646_cqlrbvj1b",
+    "apiKey": "weather_ezMxsnDyA88h9oiq",
+    "endpoint": "/api/weather",
+    "city": "Jakarta",
+    "ipAddress": "::1",
+    "userAgent": "weather-app"
+  },
+  {
+    "timestamp": "2026-01-12T15:28:36.364Z",
+    "userId": "user_1768230892646_cqlrbvj1b",
+    "apiKey": "weather_ezMxsnDyA88h9oiq",
+    "endpoint": "/api/weather",
+    "city": "Jakarta",
+    "ipAddress": "::1",
+    "userAgent": "weather-app"
+  },
+  {
+    "timestamp": "2026-01-12T15:28:40.816Z",
+    "userId": "user_1768230892646_cqlrbvj1b",
+    "apiKey": "weather_ezMxsnDyA88h9oiq",
+    "endpoint": "/api/weather",
+    "city": "London",
+    "ipAddress": "::1",
+    "userAgent": "weather-app"
+  },
+  {
+    "timestamp": "2026-01-12T15:28:56.643Z",
+    "userId": "user_1768231731947_e4m7loieg",
+    "apiKey": "weather_q9ml2mqsdYg6wdyU",
+    "endpoint": "/api/weather",
+    "city": "Jakarta",
+    "ipAddress": "::1",
+    "userAgent": "weather-app"
+  },
+  {
+    "timestamp": "2026-01-12T15:28:59.684Z",
+    "userId": "user_1768231731947_e4m7loieg",
+    "apiKey": "weather_q9ml2mqsdYg6wdyU",
+    "endpoint": "/api/weather",
+    "city": "New York",
+    "ipAddress": "::1",
+    "userAgent": "weather-app"
+  },
+  {
+    "timestamp": "2026-01-12T15:29:45.218Z",
+    "userId": "user_1768231731947_e4m7loieg",
+    "apiKey": "weather_q9ml2mqsdYg6wdyU",
+    "endpoint": "/api/weather",
+    "city": "Jakarta",
+    "ipAddress": "::1",
+    "userAgent": "weather-app"
+  },
+  {
+    "timestamp": "2026-01-12T15:29:56.884Z",
+    "userId": "user_1768231731947_e4m7loieg",
+    "apiKey": "weather_q9ml2mqsdYg6wdyU",
+    "endpoint": "/api/weather",
+    "city": "Yogyakarta",
+    "ipAddress": "::1",
+    "userAgent": "weather-app"
+  }
+]
