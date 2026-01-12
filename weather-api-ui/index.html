@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeatherFlow - Beautiful Weather Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="icon" href="https://img.icons8.com/color/96/000000/partly-cloudy-day.png">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="logo-container">
+                <i class="fas fa-cloud-sun logo-icon"></i>
+                <div>
+                    <h1 class="logo-title">WeatherFlow</h1>
+                    <p class="logo-subtitle">Real-time Weather Dashboard</p>
+                </div>
+            </div>
+            <div class="time-display" id="currentTime">
+                Loading time...
+            </div>
+        </header>
+
+        <!-- Main Dashboard -->
+        <main class="dashboard">
+            <!-- Search Section -->
+            <section class="search-section card">
+                <div class="search-header">
+                    <h2><i class="fas fa-search-location"></i> Search Location</h2>
+                    <div class="api-status" id="apiStatus">
+                        <span class="status-badge loading">
+                            <i class="fas fa-circle-notch fa-spin"></i> Checking API
+                        </span>
+                    </div>
+                </div>
+                <div class="search-container">
+                    <div class="search-box">
+                        <i class="fas fa-map-marker-alt search-icon"></i>
+                        <input type="text" 
+                               id="cityInput" 
+                               placeholder="Enter city name (e.g., Jakarta, London, Tokyo)" 
+                               class="search-input"
+                               value="Jakarta">
+                        <button id="getWeatherBtn" class="search-btn">
+                            <i class="fas fa-cloud-sun-rain"></i> Get Weather
+                        </button>
+                        <button id="getLocationBtn" class="location-btn" title="Use my location">
+                            <i class="fas fa-location-crosshairs"></i>
+                        </button>
+                    </div>
+                    <div class="popular-cities">
+                        <span class="popular-label">Quick select:</span>
+                        <button class="city-chip" data-city="Jakarta">Jakarta</button>
+                        <button class="city-chip" data-city="Singapore">Singapore</button>
+                        <button class="city-chip" data-city="Tokyo">Tokyo</button>
+                        <button class="city-chip" data-city="London">London</button>
+                        <button class="city-chip" data-city="New York">New York</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Current Weather Display -->
+            <section class="weather-display card" id="weatherDisplay">
+                <div class="weather-header">
+                    <h2><i class="fas fa-cloud-sun"></i> Current Weather</h2>
+                    <div class="last-updated" id="lastUpdated">
+                        Last updated: --
+                    </div>
+                </div>
+                
+                <div class="weather-content" id="weatherContent">
+                    <div class="weather-placeholder">
+                        <i class="fas fa-cloud-sun placeholder-icon"></i>
+                        <h3>Search for a City</h3>
+                        <p>Enter a city name above to view current weather conditions</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Weather Details Grid -->
+            <section class="details-grid" id="detailsGrid" style="display: none;">
+                <div class="detail-card temp-card">
+                    <div class="detail-icon">
+                        <i class="fas fa-thermometer-half"></i>
+                    </div>
+                    <div class="detail-info">
+                        <h4>Feels Like</h4>
+                        <p class="detail-value" id="feelsLike">--°C</p>
+                    </div>
+                </div>
+                
+                <div class="detail-card humidity-card">
+                    <div class="detail-icon">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <div class="detail-info">
+                        <h4>Humidity</h4>
+                        <p class="detail-value" id="humidity">--%</p>
+                    </div>
+                </div>
+                
+                <div class="detail-card wind-card">
+                    <div class="detail-icon">
+                        <i class="fas fa-wind"></i>
+                    </div>
+                    <div class="detail-info">
+                        <h4>Wind Speed</h4>
+                        <p class="detail-value" id="windSpeed">-- m/s</p>
+                    </div>
+                </div>
+                
+                <div class="detail-card pressure-card">
+                    <div class="detail-icon">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <div class="detail-info">
+                        <h4>Pressure</h4>
+                        <p class="detail-value" id="pressure">-- hPa</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- API Info Section -->
+            <section class="api-info card">
+                <div class="api-header">
+                    <h2><i class="fas fa-code"></i> API Documentation</h2>
+                </div>
+                <div class="endpoints-grid">
+                    <div class="endpoint-card">
+                        <div class="endpoint-method get">GET</div>
+                        <code>/api/weather?city={city}</code>
+                        <p>Get current weather data for any city</p>
+                        <div class="endpoint-example">
+                            <small>Example: <span class="example-url">/api/weather?city=Jakarta</span></small>
+                        </div>
+                    </div>
+                    
+                    <div class="endpoint-card">
+                        <div class="endpoint-method get">GET</div>
+                        <code>/api/api-key-status</code>
+                        <p>Check if API key is configured</p>
+                        <div class="endpoint-example">
+                            <small>Returns: {"hasApiKey": true/false}</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="api-note">
+                    <i class="fas fa-info-circle"></i>
+                    <p>Don't forget to add your OpenWeatherMap API key in the <code>.env</code> file</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-cloud-sun"></i>
+                    <span>WeatherFlow</span>
+                </div>
+                <div class="footer-links">
+                    <a href="https://openweathermap.org/api" target="_blank" class="footer-link">
+                        <i class="fas fa-external-link-alt"></i> OpenWeatherMap API
+                    </a>
+                    <span class="footer-separator">•</span>
+                    <button class="footer-link" id="refreshData">
+                        <i class="fas fa-sync-alt"></i> Refresh Data
+                    </button>
+                </div>
+                <div class="footer-copyright">
+                    <p>Made by Mohammed Islam</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="weather-loader">
+                <i class="fas fa-sun sun-spin"></i>
+                <i class="fas fa-cloud cloud-float"></i>
+            </div>
+            <h3>Loading Weather Data</h3>
+            <p>Fetching latest information...</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
